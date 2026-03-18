@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мой интернет-магазин</title>
+    <style>
+        .products {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .product-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+        }
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .price {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Наши товары</h1>
+    <div class="products" id="products">
+        <!-- Товары будут загружаться сюда -->
+    </div>
+
+    <script>
+        // Загружаем товары с сервера
+        fetch('/api/products')
+            .then(response => response.json())
+            .then(products => {
+                const container = document.getElementById('products');
+                products.forEach(product => {
+                    // Создаём карточку для каждого товара
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <img src="https://via.placeholder.com/200x150?text=${product.title}">
+                        <h3>${product.title}</h3>
+                        <p>${product.description}</p>
+                        <p class="price">$${product.price}</p>
+                    `;
+                    container.appendChild(card);
+                });
+            });
+    </script>
+</body>
+</html>
